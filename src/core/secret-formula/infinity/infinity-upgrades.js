@@ -102,10 +102,10 @@ export const infinityUpgrades = {
   },
   galaxyBoost: {
     id: "galaxyBoost",
-    cost: 2,
+    cost: 1,
     checkRequirement: () => InfinityUpgrade.dim45mult.isBought,
-    description: "All Galaxies are twice as strong",
-    effect: 2,
+    description: "All Galaxies are 10 times as strong",
+    effect: 10,
     charged: {
       description: "All Galaxies are stronger based on Teresa level",
       effect: () => 2 + Math.sqrt(Ra.pets.teresa.level) / 100,
