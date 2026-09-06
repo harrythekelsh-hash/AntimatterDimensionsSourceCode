@@ -154,7 +154,7 @@ export const Tickspeed = {
   get costScale() {
     return new ExponentialCostScaling({
       baseCost: 1000,
-      baseIncrease: 10,
+      baseIncrease: 1,
       costScale: Player.tickSpeedMultDecrease,
       scalingCostThreshold: Number.MAX_VALUE
     });
