@@ -129,10 +129,10 @@ export const infinityUpgrades = {
   },
   unspentIPMult: {
     id: "unspentBonus",
-    cost: 5,
+    cost: 1,
     checkRequirement: () => InfinityUpgrade.thisInfinityTimeMult.isBought,
     description: "Multiplier to 1st Antimatter Dimension based on unspent Infinity Points",
-    effect: () => Currency.infinityPoints.value.dividedBy(2).pow(1.5).plus(1),
+    effect: () => Currency.infinityPoints.value.dividedBy(1).pow(3).plus(1),
     formatEffect: value => formatX(value, 2, 2),
     charged: {
       description: "Multiplier to 1st Antimatter Dimension based on unspent Infinity Points, powered by Teresa level",
