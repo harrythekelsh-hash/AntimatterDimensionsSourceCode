@@ -135,7 +135,7 @@ export class DimBoost {
       newUnlock = "unlock Sacrifice";
     }
 
-    const formattedMultText = `give a ${formatX(DimBoost.power, 2, 1)} multiplier `;
+    const formattedMultText = `give a ${formatX(DimBoost.power, 10, 1)} multiplier `;
     let dimensionRange = `to the 1st Dimension`;
     if (boosts > 0) dimensionRange = `to Dimensions 1-${Math.min(boosts + 1, 8)}`;
     if (boosts >= DimBoost.maxDimensionsUnlockable - 1) dimensionRange = `to all Dimensions`;
@@ -166,9 +166,9 @@ export class DimBoost {
 
   static get startingDimensionBoosts() {
     if (InfinityUpgrade.skipResetGalaxy.isBought) return 5;
-    if (InfinityUpgrade.skipReset3.isBought) return 3;
-    if (InfinityUpgrade.skipReset2.isBought) return 2;
-    if (InfinityUpgrade.skipReset1.isBought) return 1;
+    if (InfinityUpgrade.skipReset3.isBought) return 4;
+    if (InfinityUpgrade.skipReset2.isBought) return 3;
+    if (InfinityUpgrade.skipReset1.isBought) return 2;
     return 0;
   }
 }
