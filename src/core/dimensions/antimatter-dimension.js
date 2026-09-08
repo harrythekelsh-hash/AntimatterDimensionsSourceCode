@@ -674,3 +674,15 @@ export const AntimatterDimensions = {
     if (hasBigCrunchGoal) Currency.antimatter.dropTo(Player.infinityGoal);
   }
 };
+get multiplier() {
+  let multiplier = this.baseMultiplier; 
+  if (this.id === 1) {
+    let amExponent = Math.max(1, Currency.antimatter.value.log10());
+    if (player.hasBrokenEternity) {
+      multiplier = multiplier.times(amExponent);
+    } else {
+      multiplier = multiplier.times(Math.min(308, amExponent));
+    }
+  }
+  return multiplier;
+}
