@@ -116,7 +116,7 @@ export function gainedInfinityPoints() {
     ip = ip.pow(getSecondaryGlyphEffect("infinityIP"));
   }
 
-  return ip.floor();
+  return ip.times(Transcension.effect).floor();
 }
 
 function totalEPMult() {
@@ -150,7 +150,7 @@ export function gainedEternityPoints() {
     ep = ep.pow(getSecondaryGlyphEffect("timeEP"));
   }
 
-  return ep.floor();
+  return ep.times(Transcension.effect).floor();
 }
 
 export function requiredIPForEP(epAmount) {

@@ -7,6 +7,10 @@ export default {
       visible: false,
       hasMoreCosmetics: false,
       selectedSetName: "",
+      canTranscend: false,
+      fragmentsGained: new Decimal(),
+      transversions: 0,
+      fragmentEffect: new Decimal(),
     };
   },
   computed: {
@@ -23,12 +27,19 @@ export default {
       this.opacity = (GameEnd.endState - END_STATE_MARKERS.SHOW_NEW_GAME) * 2;
       this.hasMoreCosmetics = GlyphAppearanceHandler.lockedSets.length > 0;
       this.selectedSetName = GlyphAppearanceHandler.chosenFromModal?.name ?? "None (will choose randomly)";
+      this.canTranscend = player.isGameEnd;
+      this.fragmentsGained.copyFrom(Transcension.gainedFragments);
+      this.transversions = player.transcendence.transversions;
+      this.fragmentEffect.copyFrom(Transcension.effect);
     },
     startNewGame() {
       NG.startNewGame();
     },
     openSelectionModal() {
       Modal.cosmeticSetChoice.show();
+    },
+    transcend() {
+      if (this.canTranscend) Transcension.transcend();
     }
   }
 };
@@ -39,6 +50,27 @@ export default {
     class="c-new-game-container"
     :style="style"
   >
+    <template v-if="canTranscend">
+      <h2>Transcension</h2>
+      <h3>
+        Transcend this completed reality to gain
+        {{ format(fragmentsGained, 2) }} Paradox Fragments.
+        You have completed {{ quantifyInt("Transcension", transversions) }}.
+      </h3>
+      <h3>
+        Paradox Fragments currently multiply Antimatter, Infinity Point, and Eternity Point gain
+        by {{ formatX(fragmentEffect, 2, 2) }}.
+      </h3>
+      <div class="c-new-game-button-container">
+        <button
+          class="c-new-game-button c-new-game-transcend-button"
+          @click="transcend"
+        >
+          Transcend
+        </button>
+      </div>
+      <br>
+    </template>
     <h2>
       Reset the entire game, but keep Automator Scripts, Study Presets, Secret Themes, Secret Achievements, Options,
       and Companion Glyph.

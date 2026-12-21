@@ -393,6 +393,11 @@ Currency.realities = new class extends NumberCurrency {
   set value(value) { player.realities = value; }
 }();
 
+Currency.transcensionFragments = new class extends DecimalCurrency {
+  get value() { return player.transcendence.fragments; }
+  set value(value) { player.transcendence.fragments = value; }
+}();
+
 Currency.realityMachines = new class extends DecimalCurrency {
   get value() { return player.reality.realityMachines; }
   set value(value) {
