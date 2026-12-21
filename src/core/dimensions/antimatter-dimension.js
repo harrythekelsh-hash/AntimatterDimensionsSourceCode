@@ -585,7 +585,7 @@ class AntimatterDimensionState extends DimensionState {
       if (tier === 4) amount = amount.pow(1.4);
       if (tier === 6) amount = amount.pow(1.2);
     }
-    let production = amount.times(this.multiplier).times(Tickspeed.perSecond);
+    let production = amount.times(this.multiplier).times(Tickspeed.perSecond).times(Transcension.effect);
     if (NormalChallenge(2).isRunning) {
       production = production.times(player.chall2Pow);
     }
@@ -674,15 +674,3 @@ export const AntimatterDimensions = {
     if (hasBigCrunchGoal) Currency.antimatter.dropTo(Player.infinityGoal);
   }
 };
-get multiplier() {
-  let multiplier = this.baseMultiplier; 
-  if (this.id === 1) {
-    let amExponent = Math.max(1, Currency.antimatter.value.log10());
-    if (player.hasBrokenEternity) {
-      multiplier = multiplier.times(amExponent);
-    } else {
-      multiplier = multiplier.times(Math.min(308, amExponent));
-    }
-  }
-  return multiplier;
-}

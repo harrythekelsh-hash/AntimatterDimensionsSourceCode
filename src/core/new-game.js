@@ -1,5 +1,31 @@
 import * as ADNotations from "@antimatter-dimensions/notations";
 
+import { DC } from "./constants";
+
+export const Transcension = {
+  get gainedFragments() {
+    if (!player.isGameEnd) return DC.D0;
+    const endState = Math.max(GameEnd.endState, 1);
+    return Decimal.pow10(Math.floor(Math.sqrt(endState))).floor();
+  },
+
+  get effect() {
+    const fragments = Currency.transcensionFragments.value;
+    if (fragments.lte(0)) return DC.D1;
+    const exponent = Math.sqrt(fragments.log10() + 1) - 1;
+    return Decimal.pow10(exponent);
+  },
+
+  transcend() {
+    if (!player.isGameEnd) return;
+    const gained = this.gainedFragments;
+    const fragments = Currency.transcensionFragments.value.plus(gained);
+    NG.restartWithCarryover();
+    player.transcendence.fragments = fragments;
+    player.transcendence.transversions++;
+  },
+};
+
 export const NG = {
   startNewGame() {
     GameEnd.creditsClosed = false;
