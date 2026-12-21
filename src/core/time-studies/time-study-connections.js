@@ -153,7 +153,8 @@ TimeStudy.allConnections = (function() {
     [TimeStudy.timeDimension(5), TimeStudy.timeDimension(6)],
     [TimeStudy.timeDimension(6), TimeStudy.timeDimension(7)],
     [TimeStudy.timeDimension(7), TimeStudy.timeDimension(8)],
-    [TimeStudy.timeDimension(8), TimeStudy.reality]
+    [TimeStudy.timeDimension(8), TimeStudy.timeDimension(9)],
+    [TimeStudy.timeDimension(9), TimeStudy.reality]
   ].map(props => new TimeStudyConnection(props[0], props[1], props[2]));
 
   return connections;

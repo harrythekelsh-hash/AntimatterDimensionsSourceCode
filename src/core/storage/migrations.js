@@ -419,6 +419,23 @@ export const migrations = {
 
       // This update has a rebalance that assumes the 3rd dilation repeatable is unpurchasable in cel7
       if (player.celestials.pelle.doomed) player.dilation.rebuyables[3] = 0;
+    },
+    26: player => {
+      const defaultPlayer = Player.defaultStart;
+      for (const dimensionType of ["antimatter", "infinity", "time"]) {
+        const dimensions = player.dimensions[dimensionType];
+        while (dimensions.length < 9) {
+          dimensions.push(deepmerge({}, defaultPlayer.dimensions[dimensionType][dimensions.length]));
+        }
+      }
+      for (const autobuyerType of ["antimatterDims", "infinityDims", "timeDims"]) {
+        const autobuyers = player.auto[autobuyerType].all;
+        while (autobuyers.length < 9) {
+          const tier = autobuyers.length;
+          const defaultAutobuyer = defaultPlayer.auto[autobuyerType].all[tier];
+          autobuyers.push(deepmerge({}, defaultAutobuyer));
+        }
+      }
     }
   },
 

@@ -129,7 +129,7 @@ export const AD = {
       );
 
       const dimMults = Array.repeat(DC.D1, 9);
-      for (let tier = 1; tier <= 8; tier++) {
+      for (let tier = 1; tier <= 9; tier++) {
         if (tier === 1) {
           dimMults[tier] = dimMults[tier].timesEffectsOf(
             Achievement(28),
@@ -168,7 +168,7 @@ export const AD = {
       );
 
       const dimMults = Array.repeat(DC.D1, 9);
-      for (let tier = 1; tier <= 8; tier++) {
+      for (let tier = 1; tier <= 9; tier++) {
         if (tier === 1) {
           dimMults[tier] = dimMults[tier].timesEffectsOf(
             InfinityUpgrade.unspentIPMult,
@@ -192,7 +192,7 @@ export const AD = {
           InfinityUpgrade.thisInfinityTimeMult.chargedEffect.effectOrDefault(1);
 
       const dimPow = Array.repeat(1, 9);
-      for (let tier = 1; tier <= 8; tier++) {
+      for (let tier = 1; tier <= 9; tier++) {
         dimPow[tier] = AntimatterDimension(tier).infinityUpgrade.chargedEffect.effectOrDefault(1);
       }
 
@@ -240,7 +240,7 @@ export const AD = {
       );
 
       const dimMults = Array.repeat(DC.D1, 9);
-      for (let tier = 1; tier <= 8; tier++) {
+      for (let tier = 1; tier <= 9; tier++) {
         dimMults[tier] = dimMults[tier].timesEffectsOf(
           tier > 1 && tier < 8 ? InfinityChallenge(8).reward : null
         );
@@ -268,7 +268,7 @@ export const AD = {
       );
 
       const dimMults = Array.repeat(DC.D1, 9);
-      for (let tier = 1; tier <= 8; tier++) {
+      for (let tier = 1; tier <= 9; tier++) {
         // We don't want to double-count the base effect that TS31 boosts
         const infinitiedMult = DC.D1.timesEffectsOf(
           AntimatterDimension(tier).infinityUpgrade,
@@ -436,7 +436,7 @@ export const AD = {
     multValue: dim => {
       let dimMults = Array.repeat(DC.D1, 9);
       if (InfinityChallenge(4).isRunning) {
-        for (let tier = 1; tier <= 8; tier++) {
+        for (let tier = 1; tier <= 9; tier++) {
           if (player.postC4Tier !== tier) {
             dimMults[tier] = dimMults[tier].pow(1 - InfinityChallenge(4).effectValue).reciprocal();
           }

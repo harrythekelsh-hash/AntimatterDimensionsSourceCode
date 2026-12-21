@@ -714,7 +714,7 @@ function passivePrestigeGen() {
 // Applies all perks which automatically unlock things when passing certain thresholds, needs to be checked every tick
 function applyAutoUnlockPerks() {
   if (!TimeDimension(8).isUnlocked && Perk.autounlockTD.canBeApplied) {
-    for (let dim = 5; dim <= 8; ++dim) TimeStudy.timeDimension(dim).purchase();
+    for (let dim = 5; dim <= 9; ++dim) TimeStudy.timeDimension(dim).purchase();
   }
   if (Perk.autounlockDilation3.canBeApplied) buyDilationUpgrade(DilationUpgrade.ttGenerator.id);
   if (Perk.autounlockReality.canBeApplied) TimeStudy.reality.purchase(true);

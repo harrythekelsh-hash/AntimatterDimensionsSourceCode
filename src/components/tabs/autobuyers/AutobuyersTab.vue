@@ -91,7 +91,7 @@ export default {
     <TickspeedAutobuyerBox v-if="!hasContinuum" />
     <template v-if="displayADAutobuyersIndividually">
       <DimensionAutobuyerBox
-        v-for="tier in 8"
+        v-for="tier in 9"
         :key="tier"
         :tier="tier"
       />

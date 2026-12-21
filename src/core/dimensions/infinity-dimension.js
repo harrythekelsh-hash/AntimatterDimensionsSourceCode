@@ -30,7 +30,7 @@ export function infinityDimensionCommonMultiplier() {
 
 export function toggleAllInfDims() {
   const areEnabled = Autobuyer.infinityDimension(1).isActive;
-  for (let i = 1; i < 9; i++) {
+  for (let i = 1; i < 10; i++) {
     Autobuyer.infinityDimension(i).isActive = !areEnabled;
   }
 }
@@ -48,13 +48,14 @@ class InfinityDimensionState extends DimensionState {
       DC.E45000,
       DC.E54000,
       DC.E60000,
+      DC.E66000,
     ];
     this._unlockRequirement = UNLOCK_REQUIREMENTS[tier];
-    const COST_MULTS = [null, 1e3, 1e6, 1e8, 1e10, 1e15, 1e20, 1e25, 1e30];
+    const COST_MULTS = [null, 1e3, 1e6, 1e8, 1e10, 1e15, 1e20, 1e25, 1e30, 1e35];
     this._costMultiplier = COST_MULTS[tier];
-    const POWER_MULTS = [null, 50, 30, 10, 5, 5, 5, 5, 5];
+    const POWER_MULTS = [null, 50, 30, 10, 5, 5, 5, 5, 5, 5];
     this._powerMultiplier = POWER_MULTS[tier];
-    const BASE_COSTS = [null, 1e8, 1e9, 1e10, 1e20, 1e140, 1e200, 1e250, 1e280];
+    const BASE_COSTS = [null, 1e8, 1e9, 1e10, 1e20, 1e140, 1e200, 1e250, 1e280, 1e310];
     this._baseCost = new Decimal(BASE_COSTS[tier]);
     this.ipRequirement = BASE_COSTS[1];
   }
@@ -112,7 +113,10 @@ class InfinityDimensionState extends DimensionState {
   get rateOfChange() {
     const tier = this.tier;
     let toGain = DC.D0;
-    if (tier === 8) {
+    if (tier >= 9) {
+      toGain = DC.D0;
+    } else if (tier === 8) {
+      toGain = InfinityDimension(9).productionPerSecond;
       // We need a extra 10x here (since ID8 production is per-second and
       // other ID production is per-10-seconds).
       EternityChallenge(7).reward.applyEffect(v => toGain = v.times(10));
@@ -202,7 +206,7 @@ class InfinityDimensionState extends DimensionState {
 
   get powerMultiplier() {
     return new Decimal(this._powerMultiplier)
-      .timesEffectsOf(this._tier === 8 ? GlyphSacrifice.infinity : null)
+      .timesEffectsOf(this._tier >= 8 ? GlyphSacrifice.infinity : null)
       .pow(ImaginaryUpgrade(14).effectOrDefault(1));
   }
 
@@ -215,7 +219,7 @@ class InfinityDimensionState extends DimensionState {
     if (Enslaved.isRunning) {
       return 1;
     }
-    return InfinityDimensions.capIncrease + (this.tier === 8
+    return InfinityDimensions.capIncrease + (this.tier >= 8
       ? Number.MAX_VALUE
       : InfinityDimensions.HARDCAP_PURCHASES);
   }
@@ -370,7 +374,7 @@ export const InfinityDimensions = {
   },
 
   tick(diff) {
-    for (let tier = 8; tier > 1; tier--) {
+    for (let tier = 9; tier > 1; tier--) {
       InfinityDimension(tier).produceDimensions(InfinityDimension(tier - 1), diff / 10);
     }
 

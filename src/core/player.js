@@ -11,20 +11,20 @@ import { GlyphTypes } from "./glyph-effects";
 window.player = {
   antimatter: DC.E1,
   dimensions: {
-    antimatter: Array.range(0, 8).map(() => ({
+    antimatter: Array.range(0, 9).map(() => ({
       bought: 0,
       costBumps: 0,
       amount: DC.D0
     })),
-    infinity: Array.range(0, 8).map(tier => ({
+    infinity: Array.range(0, 9).map(tier => ({
       isUnlocked: false,
       bought: 0,
       amount: DC.D0,
-      cost: [DC.E8, DC.E9, DC.E10, DC.E20, DC.E140, DC.E200, DC.E250, DC.E280][tier],
+      cost: [DC.E8, DC.E9, DC.E10, DC.E20, DC.E140, DC.E200, DC.E250, DC.E280, DC.E310][tier],
       baseAmount: 0
     })),
-    time: Array.range(0, 8).map(tier => ({
-      cost: [DC.D1, DC.D5, DC.E2, DC.E3, DC.E2350, DC.E2650, DC.E3000, DC.E3350][tier],
+    time: Array.range(0, 9).map(tier => ({
+      cost: [DC.D1, DC.D5, DC.E2, DC.E3, DC.E2350, DC.E2650, DC.E3000, DC.E3350, DC.E3700][tier],
       amount: DC.D0,
       bought: 0
     }))
@@ -120,10 +120,10 @@ window.player = {
       isActive: true
     },
     antimatterDims: {
-      all: Array.range(0, 8).map(tier => ({
+      all: Array.range(0, 9).map(tier => ({
         isUnlocked: false,
         cost: 1,
-        interval: [500, 600, 700, 800, 900, 1000, 1100, 1200][tier],
+        interval: [500, 600, 700, 800, 900, 1000, 1100, 1200, 1300][tier],
         bulk: 1,
         mode: AUTOBUYER_MODE.BUY_10,
         isActive: true,
@@ -133,14 +133,14 @@ window.player = {
       isActive: true,
     },
     infinityDims: {
-      all: Array.range(0, 8).map(() => ({
+      all: Array.range(0, 9).map(() => ({
         isActive: false,
         lastTick: 0,
       })),
       isActive: true,
     },
     timeDims: {
-      all: Array.range(0, 8).map(() => ({
+      all: Array.range(0, 9).map(() => ({
         isActive: false,
         lastTick: 0,
       })),
