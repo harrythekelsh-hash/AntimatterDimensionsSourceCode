@@ -84,7 +84,7 @@ export default {
     <div>You are getting {{ format(shardsPerSecond, 2, 0) }} {{ incomeType }} per second.</div>
     <div class="l-dimensions-container">
       <NewTimeDimensionRow
-        v-for="tier in 8"
+        v-for="tier in 9"
         :key="tier"
         :tier="tier"
         :are-autobuyers-unlocked="areAutobuyersUnlocked"

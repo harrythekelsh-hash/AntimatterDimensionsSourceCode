@@ -122,7 +122,7 @@ export const TD = {
       );
 
       const dimMults = Array.repeat(DC.D1, 9);
-      for (let tier = 1; tier <= 8; tier++) {
+      for (let tier = 1; tier <= 9; tier++) {
         dimMults[tier] = dimMults[tier].timesEffectsOf(
           tier === 1 ? TimeStudy(11) : null,
           tier === 3 ? TimeStudy(73) : null,

@@ -86,7 +86,7 @@ export default {
     </div>
     <div class="l-dimensions-container">
       <TimeDimensionRow
-        v-for="tier in 8"
+        v-for="tier in 9"
         :key="tier"
         :tier="tier"
         :are-autobuyers-unlocked="areAutobuyersUnlocked"

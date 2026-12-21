@@ -919,11 +919,11 @@ export const devMigrations = {
       delete player.dilation.freeGalaxies;
     },
     player => {
-      player.auto.infinityDims = Array.range(0, 8).map(() => ({ lastTick: 0 }));
+      player.auto.infinityDims = Array.range(0, 9).map(() => ({ lastTick: 0 }));
       for (let i = 0; i < 8; i++) {
         player.auto.infinityDims[i].isActive = player.infDimBuyers[i];
       }
-      player.auto.timeDims = Array.range(0, 8).map(() => ({ lastTick: 0 }));
+      player.auto.timeDims = Array.range(0, 9).map(() => ({ lastTick: 0 }));
       for (let i = 0; i < 8; i++) {
         player.auto.timeDims[i].isActive = player.reality.tdbuyers[i];
       }

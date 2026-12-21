@@ -43,7 +43,7 @@ export function fullResetTimeDimensions() {
 
 export function toggleAllTimeDims() {
   const areEnabled = Autobuyer.timeDimension(1).isActive;
-  for (let i = 1; i < 9; i++) {
+  for (let i = 1; i < 10; i++) {
     Autobuyer.timeDimension(i).isActive = !areEnabled;
   }
 }
@@ -82,12 +82,12 @@ export function buyMaxTimeDimension(tier, portionToSpend = 1, isMaxAll = false) 
 
 export function maxAllTimeDimensions() {
   // Try to buy single from the highest affordable new dimensions
-  for (let i = 8; i > 0 && TimeDimension(i).bought === 0; i--) {
+  for (let i = 9; i > 0 && TimeDimension(i).bought === 0; i--) {
     buySingleTimeDimension(i, true);
   }
 
   // Buy everything costing less than 1% of initial EP
-  for (let i = 8; i > 0; i--) {
+  for (let i = 9; i > 0; i--) {
     buyMaxTimeDimension(i, 0.01, true);
   }
 
@@ -132,7 +132,7 @@ export function timeDimensionCommonMultiplier() {
 }
 
 export function updateTimeDimensionCosts() {
-  for (let i = 1; i <= 8; i++) {
+  for (let i = 1; i <= 9; i++) {
     const dim = TimeDimension(i);
     dim.cost = dim.nextCost(dim.bought);
   }
@@ -141,11 +141,11 @@ export function updateTimeDimensionCosts() {
 class TimeDimensionState extends DimensionState {
   constructor(tier) {
     super(() => player.dimensions.time, tier);
-    const BASE_COSTS = [null, DC.D1, DC.D5, DC.E2, DC.E3, DC.E2350, DC.E2650, DC.E3000, DC.E3350];
+    const BASE_COSTS = [null, DC.D1, DC.D5, DC.E2, DC.E3, DC.E2350, DC.E2650, DC.E3000, DC.E3350, DC.E3700];
     this._baseCost = BASE_COSTS[tier];
-    const COST_MULTS = [null, 3, 9, 27, 81, 24300, 72900, 218700, 656100];
+    const COST_MULTS = [null, 3, 9, 27, 81, 24300, 72900, 218700, 656100, 1968300];
     this._costMultiplier = COST_MULTS[tier];
-    const E6000_SCALING_AMOUNTS = [null, 7322, 4627, 3382, 2665, 833, 689, 562, 456];
+    const E6000_SCALING_AMOUNTS = [null, 7322, 4627, 3382, 2665, 833, 689, 562, 456, 400];
     this._e6000ScalingAmount = E6000_SCALING_AMOUNTS[tier];
     const COST_THRESHOLDS = [Decimal.NUMBER_MAX_VALUE, DC.E1300, DC.E6000];
     this._costIncreaseThresholds = COST_THRESHOLDS;
@@ -209,7 +209,7 @@ class TimeDimensionState extends DimensionState {
       );
 
     const dim = TimeDimension(tier);
-    const bought = tier === 8 ? Math.clampMax(dim.bought, 1e8) : dim.bought;
+    const bought = tier >= 8 ? Math.clampMax(dim.bought, 1e8) : dim.bought;
     mult = mult.times(Decimal.pow(dim.powerMultiplier, bought));
 
     mult = mult.pow(getAdjustedGlyphEffect("timepow"));
@@ -253,7 +253,7 @@ class TimeDimensionState extends DimensionState {
 
   get rateOfChange() {
     const tier = this._tier;
-    if (tier === 8) {
+    if (tier >= 9) {
       return DC.D0;
     }
     const toGain = TimeDimension(tier + 1).productionPerSecond;
@@ -281,7 +281,7 @@ class TimeDimensionState extends DimensionState {
 
   get powerMultiplier() {
     return DC.D4
-      .timesEffectsOf(this._tier === 8 ? GlyphSacrifice.time : null)
+      .timesEffectsOf(this._tier >= 8 ? GlyphSacrifice.time : null)
       .pow(ImaginaryUpgrade(14).effectOrDefault(1));
   }
 
@@ -322,7 +322,7 @@ export const TimeDimensions = {
   },
 
   tick(diff) {
-    for (let tier = 8; tier > 1; tier--) {
+    for (let tier = 9; tier > 1; tier--) {
       TimeDimension(tier).produceDimensions(TimeDimension(tier - 1), diff / 10);
     }
 
@@ -339,8 +339,8 @@ export const TimeDimensions = {
 };
 
 export function tryUnlockTimeDimensions() {
-  if (TimeDimension(8).isUnlocked) return;
-  for (let tier = 5; tier <= 8; ++tier) {
+  if (TimeDimension(9).isUnlocked) return;
+  for (let tier = 5; tier <= 9; ++tier) {
     if (TimeDimension(tier).isUnlocked) continue;
     TimeDimension(tier).tryUnlock();
   }
